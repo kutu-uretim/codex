@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Die Cut Template Builder</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Die Cut Template Builder</h1>
+    <p>Kutu şablonlarını ölçülere göre otomatik hesapla ve SVG olarak indir.</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>Ölçüler</h2>
+      <form id="templateForm">
+        <label>
+          Kutu tipi
+          <select id="boxType">
+            <option value="rte">Reverse Tuck End (RTE)</option>
+            <option value="ste">Straight Tuck End (STE)</option>
+            <option value="mailer">Mailer Box</option>
+          </select>
+        </label>
+
+        <div class="grid">
+          <label>İç genişlik (mm)<input id="width" type="number" min="20" value="80" required /></label>
+          <label>İç derinlik (mm)<input id="depth" type="number" min="20" value="40" required /></label>
+          <label>İç yükseklik (mm)<input id="height" type="number" min="20" value="120" required /></label>
+          <label>Malzeme kalınlığı (mm)<input id="thickness" type="number" step="0.1" min="0" value="0.5" required /></label>
+          <label>Yapıştırma kulağı (mm)<input id="glue" type="number" min="8" value="14" required /></label>
+          <label>Bleed (mm)<input id="bleed" type="number" min="0" value="3" required /></label>
+        </div>
+
+        <label class="check">
+          <input id="showBleed" type="checkbox" checked /> Bleed çizgisini göster
+        </label>
+
+        <div class="actions">
+          <button type="submit">Şablon Oluştur</button>
+          <button id="downloadBtn" type="button">SVG İndir</button>
+        </div>
+      </form>
+
+      <div id="summary" class="summary"></div>
+    </section>
+
+    <section class="panel preview-panel">
+      <h2>Önizleme</h2>
+      <div id="previewWrap">
+        <svg id="preview" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Kesim çizgisi: kırmızı • Kırım çizgisi: mavi • Bleed: yeşil</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
