@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Die Cut Template Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Die Cut Template Studio</h1>
+      <p>Kutu şablonu oluştur, ölçüleri hesapla, SVG indir.</p>
+    </header>
+
+    <main class="layout">
+      <section class="panel form-panel">
+        <h2>Parametreler</h2>
+        <form id="templateForm">
+          <label>
+            Kutu tipi
+            <select id="boxType" name="boxType">
+              <option value="ste">Straight Tuck End (STE)</option>
+              <option value="rte">Reverse Tuck End (RTE)</option>
+              <option value="mailer">Mailer Box</option>
+            </select>
+          </label>
+
+          <label>
+            Uzunluk (L)
+            <input type="number" id="length" name="length" min="20" step="0.1" value="120" required />
+          </label>
+
+          <label>
+            Genişlik (W)
+            <input type="number" id="width" name="width" min="20" step="0.1" value="60" required />
+          </label>
+
+          <label>
+            Yükseklik (H)
+            <input type="number" id="height" name="height" min="20" step="0.1" value="40" required />
+          </label>
+
+          <label>
+            Malzeme kalınlığı
+            <input type="number" id="thickness" name="thickness" min="0" step="0.01" value="0.4" />
+          </label>
+
+          <label>
+            Yapıştırma kulağı
+            <input type="number" id="glueTab" name="glueTab" min="8" step="0.1" value="16" />
+          </label>
+
+          <label>
+            Taşma payı (bleed)
+            <input type="number" id="bleed" name="bleed" min="0" step="0.1" value="3" />
+          </label>
+
+          <label>
+            Birim
+            <select id="unit" name="unit">
+              <option value="mm">mm</option>
+              <option value="cm">cm</option>
+              <option value="in">inç</option>
+            </select>
+          </label>
+
+          <div class="buttons">
+            <button type="submit">Şablon Oluştur</button>
+            <button type="button" id="downloadBtn">SVG İndir</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel result-panel">
+        <h2>Hesaplanan Ölçüler</h2>
+        <dl id="summary"></dl>
+        <h2>Dieline Önizleme</h2>
+        <div id="canvasWrap">
+          <svg id="preview" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <small>Not: Bu araç üretim öncesi taslak kontrolü içindir; son teknik onayı baskı tedarikçinizle yapın.</small>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
